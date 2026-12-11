@@ -461,7 +461,8 @@ def resize_image(image, min_dim=None, max_dim=None, min_scale=None, mode="square
     elif mode == "pad64":
         h, w = image.shape[:2]
         # Both sides must be divisible by 64
-        assert min_dim % 64 == 0, "Minimum dimension must be a multiple of 64"
+        if min_dim is not None:
+            assert min_dim % 64 == 0, "Minimum dimension must be a multiple of 64"
         # Height
         if h % 64 > 0:
             max_h = h - (h % 64) + 64
